@@ -13,7 +13,6 @@ jobs:
         with:
           channel: stable
       - name: Build
-        working-directory: vd_cliping
         run: |
           flutter create --platforms=android --org com.vdcliping --project-name vd_cliping .
           rm -rf test
@@ -23,4 +22,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: VD-Cliping-APK
-          path: vd_cliping/build/app/outputs/flutter-apk/*-release.apk
+          path: build/app/outputs/flutter-apk/*-release.apk
