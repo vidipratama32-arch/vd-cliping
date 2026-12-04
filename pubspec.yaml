@@ -1,0 +1,21 @@
+name: vd_cliping
+description: Clipper dan editor video vertikal.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.10.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  ffmpeg_kit_flutter_new: ^4.6.7
+  image_picker: ^1.1.2
+  video_player: ^2.9.0
+  share_plus: ^13.3.1
+  permission_handler: ">=11.3.1 <13.0.0"
+  path_provider: ^2.1.4
+  path: ^1.9.0
+
+flutter:
+  uses-material-design: true
