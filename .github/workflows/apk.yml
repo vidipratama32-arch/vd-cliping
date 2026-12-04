@@ -1,0 +1,26 @@
+name: Build APK
+on: [workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Build
+        working-directory: vd_cliping
+        run: |
+          flutter create --platforms=android --org com.vdcliping --project-name vd_cliping .
+          rm -rf test
+          python3 tool/siapkan_android.py
+          flutter pub get
+          flutter build apk --release --split-per-abi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VD-Cliping-APK
+          path: vd_cliping/build/app/outputs/flutter-apk/*-release.apk
