@@ -2168,9 +2168,9 @@ class _VDClipingHomeScreenState extends State<VDClipingHomeScreen> {
       },
       destinations: const [
         NavigationDestination(
-          icon: Icon(Icons.movie_edit_outlined),
+          icon: Icon(Icons.movie_creation_outlined),
           selectedIcon:
-              Icon(Icons.movie_edit_rounded, color: VDColors.purpleBright),
+              Icon(Icons.movie_creation_rounded, color: VDColors.purpleBright),
           label: 'Studio',
         ),
         NavigationDestination(
